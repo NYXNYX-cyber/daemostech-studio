@@ -30,8 +30,9 @@ function enter() {
     return
   loader.hidden = false
   const start = performance.now()
+  const duration = matchMedia('(pointer: coarse)').matches ? 420 : 780
   function step(now) {
-    const progress = clamp((now - start) / 780)
+    const progress = clamp((now - start) / duration)
     $('output').textContent = String(Math.round(100 * (1 - (1 - progress) ** 1.6))).padStart(3, '0')
     if (progress > 0.54) $('.load-box div').textContent = 'Almost ready'
     if (progress < 1 && !scrollY) {
@@ -47,7 +48,7 @@ function enter() {
 
 // Decorative brush strokes follow the pointer and fade to the background.
 const canvas = $('#trail')
-const ctx = canvas.getContext('2d')
+let ctx
 let strokes = []
 let trailFrame = 0
 function drawTrail(now) {
@@ -56,20 +57,6 @@ function drawTrail(now) {
     h = canvas.clientHeight
   if (!ctx) return
   ctx.clearRect(0, 0, w, h)
-  ctx.save()
-  ctx.scale(w / 1500, h / 920)
-  ctx.strokeStyle = '#26024a'
-  ctx.lineCap = 'round'
-  ctx.lineJoin = 'round'
-  ctx.lineWidth = 90
-  ctx.beginPath()
-  ctx.moveTo(-100, 330)
-  ctx.bezierCurveTo(260, 350, 590, 460, 836, 717)
-  ctx.quadraticCurveTo(761, 507, 455, 209)
-  ctx.quadraticCurveTo(1001, 309, 1434, 586)
-  ctx.quadraticCurveTo(1192, 184, 941, -72)
-  ctx.stroke()
-  ctx.restore()
   strokes = strokes.filter((p) => now - p.time < 560)
   for (let i = 1; i < strokes.length; i++) {
     const p = strokes[i - 1],
@@ -86,16 +73,21 @@ function drawTrail(now) {
   if (strokes.length) trailFrame = requestAnimationFrame(drawTrail)
 }
 function resizeTrail() {
+  if (!ctx) return
   const ratio = Math.min(devicePixelRatio, 1.5)
   canvas.width = Math.round(canvas.clientWidth * ratio)
   canvas.height = Math.round(canvas.clientHeight * ratio)
-  if (!ctx) return
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
   ctx.lineCap = 'round'
   if (!trailFrame) drawTrail(performance.now())
 }
 hero.addEventListener('pointermove', (event) => {
   if (motion.matches || event.pointerType !== 'mouse') return
+  if (!ctx) {
+    ctx = canvas.getContext('2d')
+    if (!ctx) return
+    resizeTrail()
+  }
   const { left, top } = hero.getBoundingClientRect()
   strokes.push({ x: event.clientX - left, y: event.clientY - top, time: performance.now() })
   if (!trailFrame) trailFrame = requestAnimationFrame(drawTrail)
@@ -142,6 +134,9 @@ function updateReel() {
   const { dx, dy, w, h, width, height, distance, dark } = layout
   const amount = clamp(scrollY / Math.max(1, distance))
   const t = film.hidden ? amount * amount * (3 - 2 * amount) : 1
+  header.classList.toggle('contrast', scrollY > distance * 0.65 && scrollY < dark - 54)
+  if (film.hidden && layout.progress === t) return
+  layout.progress = t
   const shrink = 1 - t
   const corner = Math.min(40, w * 0.09) * shrink
   Object.assign(screenBox.style, {
@@ -152,7 +147,6 @@ function updateReel() {
   })
   screenBox.classList.toggle('expanding', t > 0.042)
   screenBox.classList.toggle('expanded', t > 0.89)
-  header.classList.toggle('contrast', scrollY > distance * 0.65 && scrollY < dark - 54)
   if (!film.hidden && !document.fullscreenElement && !film.seeking && performance.now() - filmStarted > 1000) {
     const box = reel.getBoundingClientRect()
     if (box.bottom < 60 || box.top > innerHeight - 60) finishFilm(false)
@@ -168,19 +162,23 @@ window.addEventListener(
   },
   { passive: true },
 )
-new ResizeObserver(() => {
-  resizeTrail()
+const sizes = new ResizeObserver((entries) => {
+  if (entries.some(entry => entry.target === hero)) resizeTrail()
   measure()
-}).observe(hero)
-new ResizeObserver(measure).observe(reel)
-new ResizeObserver(measure).observe($('.services'))
-new ResizeObserver(measure).observe($('.work'))
+})
+for (const el of [hero, anchor, reel, $('.services'), $('.work')]) sizes.observe(el)
 window.addEventListener('resize', measure)
 
+const ticker = $('.ticker')
+new IntersectionObserver(([entry]) => {
+  ticker.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused'
+}).observe($('footer'))
+
 let filmStarted = 0
-let nearReel = true
+let nearReel = false
+const connection = navigator.connection
 function togglePreview() {
-  if (motion.matches || !nearReel || document.hidden || !film.hidden) {
+  if (motion.matches || connection?.saveData || !nearReel || document.hidden || !film.hidden) {
     preview.pause()
     return
   }
@@ -192,12 +190,14 @@ new IntersectionObserver((entries) => {
   nearReel = entries[0].isIntersecting
   togglePreview()
 }).observe($('.opening'))
+connection?.addEventListener?.('change', togglePreview)
 motion.addEventListener('change', togglePreview)
 document.addEventListener('visibilitychange', togglePreview)
 watch.addEventListener('click', () => {
   filmStarted = performance.now()
   preview.pause()
   watch.hidden = true
+  if (!film.hasAttribute('src')) film.src = film.dataset.src
   film.hidden = false
   closeFilm.hidden = false
   measure()

@@ -15,7 +15,7 @@ studio.js       interaksi halaman
 lettering.js    animasi lettering
 assets/         gambar, video, font, lisensi
   gameplay.mp4  gameplay-preview.mp4  gameplay.webp
-  stasiun-arunika.png  pematang-sawah.png  perlintasan-rel.png
+  stasiun-arunika.webp  pematang-sawah.webp  perlintasan-rel.webp
   space-grotesk.woff2  space-grotesk-license.txt  icon.svg
 ```
 

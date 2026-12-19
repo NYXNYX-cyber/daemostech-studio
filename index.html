@@ -8,6 +8,7 @@
   <meta name="description" content="Meet Daemostech Studio. Visit the locations of Sebelum Hujan Usai and explore our approach to game design, art, development and sound.">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/gameplay.webp" fetchpriority="high">
   <link rel="stylesheet" href="studio.css">
   <script defer src="lettering.js"></script>
   <script defer src="studio.js"></script>
@@ -37,7 +38,10 @@
   <main id="home">
     <section class="opening" aria-label="Daemostech Studio">
       <div class="hero">
-        <canvas id="trail" aria-hidden="true"></canvas>
+        <svg class="brush" viewBox="0 0 1500 920" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-100 330 C260 350 590 460 836 717 Q761 507 455 209 Q1001 309 1434 586 Q1192 184 941 -72" stroke="#26024a" stroke-linejoin="round" stroke-width="90" fill="none"/>
+        </svg>
+        <canvas width="1" height="1" id="trail" aria-hidden="true"></canvas>
         <div class="composition">
           <div class="anchor"></div>
           <h1>
@@ -60,9 +64,7 @@
             <span class="plus left" aria-hidden="true">+<br>+<br>+</span>
             <span class="plus right" aria-hidden="true">+<br>+<br>+</span>
           </button>
-          <video class="film" playsinline controls preload="none" poster="assets/gameplay.webp" aria-label="Sebelum Hujan Usai gameplay with instrumental music" hidden>
-            <source src="assets/gameplay.mp4" type="video/mp4">
-          </video>
+          <video data-src="assets/gameplay.mp4" class="film" playsinline controls preload="none" poster="assets/gameplay.webp" aria-label="Sebelum Hujan Usai gameplay with instrumental music" hidden></video>
           <button type="button" hidden class="end-film" aria-label="Close showreel">×</button>
         </div>
       </section>
@@ -116,19 +118,19 @@
       </div>
       <div class="concepts">
         <button type="button" class="concept" data-year="2012" aria-haspopup="dialog">
-          <img src="assets/stasiun-arunika.png" alt="Amber lamps above an empty platform at Stasiun Arunika" loading="lazy">
+          <img src="assets/stasiun-arunika.webp" alt="Amber lamps above an empty platform at Stasiun Arunika" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
           <span class="tag">Stasiun Arunika</span>
           <span class="year">2012</span>
           <span hidden>At dusk, warm light spills across the platform. A clock hangs beside the station sign, just above an empty wooden bench.</span>
         </button>
         <button type="button" class="concept" data-year="2027" aria-haspopup="dialog">
-          <img src="assets/perlintasan-rel.png" alt="A railway crossing reflected in water below a mountain at night" loading="lazy">
+          <img src="assets/perlintasan-rel.webp" alt="A railway crossing reflected in water below a mountain at night" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
           <span class="tag">Perlintasan Rel</span>
           <span class="year">2027</span>
           <span hidden>The crossing sign glows in the blue evening light. Its reflection stretches across the irrigation channel beside the tracks.</span>
         </button>
         <button type="button" class="concept" data-year="2028" aria-haspopup="dialog">
-          <img src="assets/pematang-sawah.png" alt="A small shelter beside green rice paddies in the morning" loading="lazy">
+          <img src="assets/pematang-sawah.webp" alt="A small shelter beside green rice paddies in the morning" width="1280" height="720" loading="lazy" decoding="async" fetchpriority="low">
           <span class="tag">Pematang Sawah</span>
           <span class="year">2028</span>
           <span hidden>Morning light reaches the rice terraces. A narrow path runs from a thatched shelter across the water, with palms and a mountain on the horizon.</span>
@@ -157,7 +159,7 @@
   </footer>
   <dialog aria-labelledby="concept-title">
     <button type="button" class="dismiss" aria-label="Close location">×</button>
-    <img src="assets/stasiun-arunika.png" alt="">
+    <img alt="" decoding="async">
     <div><small></small><h2 id="concept-title">Location</h2><p></p><button type="button" class="next">Next location</button></div>
   </dialog>
 </body>

@@ -258,9 +258,10 @@ nav a:focus-visible {
   position: relative;
   display: grid;
   align-items: center;
-  min-height: max(100svh, calc(40vw + 140px));
+  min-height: calc(40vw + 160px);
   padding-top: max(5vh, 70px);
 }
+.brush,
 #trail {
   pointer-events: none;
   position: absolute;
@@ -283,7 +284,7 @@ nav a:focus-visible {
 }
 .composition h1 span[data-pixel] {
   margin-left: 3cqw;
-  width: 67.8cqw;
+  width: 62.6cqw;
   height: 14.15cqw;
 }
 .composition h1 span[data-pixel='fine'] {
@@ -293,10 +294,10 @@ nav a:focus-visible {
 }
 .composition .anchor {
   position: absolute;
-  width: 25.2cqw;
-  height: 16.8cqw;
-  right: 1.45cqw;
-  top: -5.8cqw;
+  width: 29.2cqw;
+  height: 18.15cqw;
+  right: 2.45cqw;
+  top: -6.15cqw;
 }
 .composition .intro {
   position: absolute;
@@ -931,6 +932,7 @@ footer div:last-child span {
   width: max-content;
   gap: 0;
   animation: glide 24s linear infinite;
+  animation-play-state: paused;
 }
 .ticker span {
   width: 165vw;
@@ -976,6 +978,7 @@ footer div:last-child span {
   }
   .mobile-menu {
     display: flex;
+    min-height: 44px;
     position: relative;
     z-index: 1;
     border: 2px solid #ffffffad;
@@ -985,6 +988,8 @@ footer div:last-child span {
   }
   nav {
     position: absolute;
+    max-height: 100dvh;
+    overflow-y: auto;
     top: 0;
     left: 0;
     width: 100%;
@@ -997,6 +1002,8 @@ footer div:last-child span {
   }
   nav a,
   nav a:last-child {
+    flex-shrink: 0;
+    min-height: 44px;
     padding: 0;
     background: transparent;
     color: var(--ink);
@@ -1025,7 +1032,7 @@ footer div:last-child span {
     min-height: max(100svh, 610px);
   }
   .composition {
-    padding-top: clamp(150px, 46vw, 305px);
+    padding-top: min(55vw, 338px);
   }
   .composition h1 span[data-pixel] {
     width: 92cqw;
@@ -1039,9 +1046,10 @@ footer div:last-child span {
   }
   .composition .anchor {
     top: 0;
-    right: -6cqw;
-    width: min(72cqw, 460px);
-    height: min(45cqw, 290px);
+    right: 6cqw;
+    width: min(78cqw, 480px);
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
   .composition .intro {
     position: static;
@@ -1064,12 +1072,24 @@ footer div:last-child span {
     display: none;
   }
   #showreel {
-    height: min(122vw, 85svh);
-    scroll-margin-top: 65px;
+    height: min(56.25vw, 85svh);
   }
-  #showreel:has(.film:not([hidden])) {
-    height: min(76vw, 85svh);
-    scroll-margin-top: 20svh;
+  .end-film {
+    top: 6px;
+    right: 6px;
+  }
+  .screen:not(.expanded) .play-label {
+    opacity: 1;
+    transform: none;
+    position: absolute;
+    bottom: 8%;
+    left: 7%;
+    background: var(--lime);
+    border-radius: 50%;
+    padding: 9px 10px 9px 12px;
+  }
+  .screen:not(.expanded) .play-label .roll {
+    display: none;
   }
   .services {
     padding-top: 74px;
@@ -1117,6 +1137,8 @@ footer div:last-child span {
     gap: 2px;
   }
   .filters button {
+    min-height: 44px;
+    min-width: 44px;
     font-size: clamp(0.73rem, 3vw, 0.92rem);
     padding: 11px 2.4vw;
   }
@@ -1160,8 +1182,13 @@ footer div:last-child span {
     font-size: 0.87rem;
     padding: 14px 12px;
   }
+  .actions button,
+  footer a {
+    min-height: 44px;
+  }
   input,
   textarea {
+    font-size: max(16px, 1rem);
     padding: 12px 14px;
   }
   footer {
@@ -1180,6 +1207,16 @@ footer div:last-child span {
   .ticker span {
     width: 225vw;
     height: 30vw;
+  }
+}
+@media (min-width: 1024px), (min-width: 721px) and (orientation: landscape) {
+  /* Reserve space for the tilted preview above the title and the scroll link below. */
+  .hero {
+    height: 100svh;
+    grid-template-rows: minmax(calc(min(9.5vw, 183px) + 24px), 1fr) auto minmax(64px, 1fr);
+  }
+  .composition {
+    grid-row: 2;
   }
 }
 @media (max-width: 1023px) and (min-width: 721px) and (orientation: landscape) {
@@ -1209,15 +1246,6 @@ footer div:last-child span {
 @media (min-width: 1024px) and (max-aspect-ratio: 5/4) {
   .composition .anchor {
     top: -12.4cqw;
-    right: 1.5cqw;
-    width: 27cqw;
-    height: 18cqw;
-  }
-}
-@media (min-width: 1024px) and (min-aspect-ratio: 19/10) {
-  .hero {
-    min-height: max(100svh, calc(37vw + 185px));
-    padding-top: 80px;
   }
 }
 @media (min-width: 1024px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
