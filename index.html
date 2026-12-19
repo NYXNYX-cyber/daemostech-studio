@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#140128">
+  <title>Daemostech Studio — Game Design &amp; Development</title>
+  <meta name="description" content="Meet Daemostech Studio. Visit the locations of Sebelum Hujan Usai and explore our approach to game design, art, development and sound.">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="lettering.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mark" viewBox="0 0 36 30">
+      <path fill="currentColor" d="M0 0h24l11 10v10L24 30H0l7-7h14l6-6v-4l-6-6H7zM0 11h19l4 4-4 4H0l4-4z"/>
+    </symbol>
+    <symbol id="chevron" viewBox="0 0 20 12"><path fill="currentColor" d="M0 0h6l4 5 4-5h6L10 12z"/></symbol>
+  </svg>
+  <div class="load" hidden aria-hidden="true">
+    <div class="load-box"><i></i><i></i><i></i><i></i><div>Hold tight</div><output>000</output></div>
+  </div>
+  <header>
+    <a class="brand" href="#home" aria-label="Daemostech Studio home">
+      <svg aria-hidden="true"><use href="#mark"/></svg>
+      <span>daemostech<small>studio</small></span>
+    </a>
+    <button type="button" class="mobile-menu" aria-expanded="false" aria-controls="navigation">Menu <span class="slash"></span></button>
+    <nav id="navigation" aria-label="Main">
+      <a href="#work"><span class="roll">Work</span></a>
+      <a href="#services"><span class="roll">Services</span></a>
+      <a href="#contact"><span class="roll">Contact</span></a>
+    </nav>
+  </header>
+  <main id="home">
+    <section class="opening" aria-label="Daemostech Studio">
+      <div class="hero">
+        <canvas id="trail" aria-hidden="true"></canvas>
+        <div class="composition">
+          <div class="anchor"></div>
+          <h1>
+            <span data-pixel="solid">Daemostech</span>
+            <span data-pixel="fine">Studio</span>
+          </h1>
+          <p class="intro">We’re an independent game studio building worlds to explore, characters to meet, and games to play together.</p>
+        </div>
+        <a class="scroll" href="#showreel">
+          <svg aria-hidden="true"><use href="#chevron"/></svg>
+          <span class="roll">Scroll to explore</span>
+          <svg aria-hidden="true"><use href="#chevron"/></svg>
+        </a>
+      </div>
+      <section id="showreel" aria-label="Sebelum Hujan Usai gameplay reel">
+        <div class="screen">
+          <video class="teaser" muted loop playsinline poster="assets/gameplay.webp" aria-hidden="true"></video>
+          <button type="button" class="watch" aria-label="Play showreel">
+            <span class="play-label"><i></i><span class="roll">Play showreel</span></span>
+            <span class="plus left" aria-hidden="true">+<br>+<br>+</span>
+            <span class="plus right" aria-hidden="true">+<br>+<br>+</span>
+          </button>
+          <video class="film" playsinline controls preload="none" poster="assets/gameplay.webp" aria-label="Sebelum Hujan Usai gameplay with instrumental music" hidden>
+            <source src="assets/gameplay.mp4" type="video/mp4">
+          </video>
+          <button type="button" hidden class="end-film" aria-label="Close showreel">×</button>
+        </div>
+      </section>
+    </section>
+    <section class="services" id="services" aria-label="Our services">
+      <article>
+        <span class="number" aria-hidden="true" data-pixel>01</span>
+        <div><h2><small><i class="slash"></i>Designing</small>Game design</h2></div>
+        <div class="about">
+          <ul><li>Mechanics</li><li>Level design</li><li>Narrative</li><li>Prototyping</li></ul>
+          <p>How far should a jump take you? What happens when you miss? We start with a small playable scene and tune the controls, timing, and stakes until the next move feels right.</p>
+          <details><summary><span class="roll">Find out more</span></summary><p>A greybox level lets us try different routes and enemy placements before the artwork is finished. We watch where players stop, where they get lost, and what they try twice.</p></details>
+        </div>
+      </article>
+      <article>
+        <span class="number" aria-hidden="true" data-pixel>02</span>
+        <div><h2><small><i class="slash"></i>Visualizing</small>Art direction</h2></div>
+        <div class="about">
+          <ul><li>Concept art</li><li>Characters</li><li>Environments</li><li>Animation</li></ul>
+          <p>We use silhouettes, color, and motion to show players where to look. A flash of orange can point the way through a forest or make a rival stand out at full speed.</p>
+          <details><summary><span class="roll">Find out more</span></summary><p>Character turnarounds, lighting studies, and motion tests bring the same idea into different scenes. We check how each design reads at the distance players will actually see it.</p></details>
+        </div>
+      </article>
+      <article>
+        <span class="number" aria-hidden="true" data-pixel>03</span>
+        <div><h2><small><i class="slash"></i>Building</small>Development</h2></div>
+        <div class="about">
+          <ul><li>Gameplay</li><li>Tools</li><li>UI systems</li><li>Optimization</li></ul>
+          <p>We turn prototypes into playable builds. That means connecting input, camera movement, and physics, then testing how the game feels when the screen gets busy.</p>
+          <details><summary><span class="roll">Find out more</span></summary><p>Small tools let designers adjust a turn radius or change a spawn pattern in context. Regular playtests help us catch changes that affect controls, performance, and readability.</p></details>
+        </div>
+      </article>
+      <article>
+        <span class="number" aria-hidden="true" data-pixel>04</span>
+        <div><h2><small><i class="slash"></i>Composing</small>Game audio</h2></div>
+        <div class="about">
+          <ul><li>Sound design</li><li>Music</li><li>Ambience</li><li>Mixing</li></ul>
+          <p>A rising engine note tells you when to shift. A sudden hush warns you that something is close. We design sound and music around the choices a player makes.</p>
+          <details><summary><span class="roll">Find out more</span></summary><p>We map audio layers to events in the game, then listen on headphones and speakers. The goal is to keep every important cue clear, even in a crowded scene.</p></details>
+        </div>
+      </article>
+    </section>
+    <section id="work" class="work" aria-labelledby="works-title">
+      <h2 id="works-title"><span data-pixel="fine">Our</span> <span data-pixel>Work</span></h2>
+      <p>Environments from Sebelum Hujan Usai</p>
+      <div class="filters" role="group" aria-label="Filter locations by year">
+        <button type="button" aria-pressed="true" data-filter="all">All</button>
+        <button type="button" aria-pressed="false" data-filter="2012">2012</button>
+        <button type="button" aria-pressed="false" data-filter="2027">2027</button>
+        <button type="button" aria-pressed="false" data-filter="2028">2028</button>
+      </div>
+      <div class="concepts">
+        <button type="button" class="concept" data-year="2012" aria-haspopup="dialog">
+          <img src="assets/stasiun-arunika.png" alt="Amber lamps above an empty platform at Stasiun Arunika" loading="lazy">
+          <span class="tag">Stasiun Arunika</span>
+          <span class="year">2012</span>
+          <span hidden>At dusk, warm light spills across the platform. A clock hangs beside the station sign, just above an empty wooden bench.</span>
+        </button>
+        <button type="button" class="concept" data-year="2027" aria-haspopup="dialog">
+          <img src="assets/perlintasan-rel.png" alt="A railway crossing reflected in water below a mountain at night" loading="lazy">
+          <span class="tag">Perlintasan Rel</span>
+          <span class="year">2027</span>
+          <span hidden>The crossing sign glows in the blue evening light. Its reflection stretches across the irrigation channel beside the tracks.</span>
+        </button>
+        <button type="button" class="concept" data-year="2028" aria-haspopup="dialog">
+          <img src="assets/pematang-sawah.png" alt="A small shelter beside green rice paddies in the morning" loading="lazy">
+          <span class="tag">Pematang Sawah</span>
+          <span class="year">2028</span>
+          <span hidden>Morning light reaches the rice terraces. A narrow path runs from a thatched shelter across the water, with palms and a mountain on the horizon.</span>
+        </button>
+      </div>
+      <span class="sr-only" role="status" id="results"></span>
+    </section>
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <p class="intro">Have a game in mind? Tell us what you’d like to build together.</p>
+      <h2 id="contact-title"><span data-pixel="fine">Begin your</span> <span data-pixel>story</span></h2>
+      <form id="compose">
+        <h3><i class="slash"></i>Get in touch</h3>
+        <label><span class="sr-only">Email</span><input name="email" type="email" placeholder="Email" autocomplete="email" required maxlength="128"></label>
+        <label><span class="sr-only">Name</span><input type="text" name="name" placeholder="Name" autocomplete="name" required maxlength="80"></label>
+        <label><span class="sr-only">Company</span><input type="text" name="company" placeholder="Company (optional)" autocomplete="organization" maxlength="96"></label>
+        <label><span class="sr-only">Message</span><textarea name="message" placeholder="Message" required maxlength="1200"></textarea></label>
+        <div class="actions"><button class="copy" type="button">Copy message</button><button class="create" type="submit">Open email</button></div>
+        <p class="feedback" role="status">Preview mode. Add the studio’s address in your email app before sending.</p>
+      </form>
+    </section>
+  </main>
+  <footer>
+    <div><a href="#home"><svg aria-hidden="true"><use href="#chevron"/></svg><span class="roll">Rise to the top</span></a><svg aria-hidden="true" class="footer-logo"><use href="#mark"/></svg></div>
+    <div class="ticker" aria-hidden="true"><span data-pixel="fine">Daemostech Studio</span><span data-pixel="fine">Daemostech Studio</span></div>
+    <div><span>© Daemostech Studio</span><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+  </footer>
+  <dialog aria-labelledby="concept-title">
+    <button type="button" class="dismiss" aria-label="Close location">×</button>
+    <img src="assets/stasiun-arunika.png" alt="">
+    <div><small></small><h2 id="concept-title">Location</h2><p></p><button type="button" class="next">Next location</button></div>
+  </dialog>
+</body>
+</html>

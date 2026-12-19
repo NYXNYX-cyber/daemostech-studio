@@ -1,0 +1,310 @@
+const $ = (selector) => document.querySelector(selector)
+const $$ = (selector) => [...document.querySelectorAll(selector)]
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+const clamp = (n) => Math.max(0, Math.min(1, n))
+const header = $('header')
+const hero = $('.hero')
+const preview = $('.teaser')
+const film = $('.film')
+const watch = $('.watch')
+const closeFilm = $('.end-film')
+const reel = $('#showreel')
+const screenBox = $('.screen')
+const anchor = $('.anchor')
+
+for (const label of $$('.roll')) {
+  const labelText = document.createElement('span')
+  labelText.textContent = label.textContent
+  labelText.dataset.copy = label.textContent
+  label.replaceChildren(labelText)
+}
+
+function enter() {
+  const loader = $('.load')
+  if (
+    motion.matches ||
+    location.hash ||
+    scrollY ||
+    performance.getEntriesByType?.('navigation')?.[0]?.type === 'back_forward'
+  )
+    return
+  loader.hidden = false
+  const start = performance.now()
+  function step(now) {
+    const progress = clamp((now - start) / 780)
+    $('output').textContent = String(Math.round(100 * (1 - (1 - progress) ** 1.6))).padStart(3, '0')
+    if (progress > 0.54) $('.load-box div').textContent = 'Almost ready'
+    if (progress < 1 && !scrollY) {
+      requestAnimationFrame(step)
+    } else {
+      loader.hidden = true
+      hero.parentElement.classList.add('enter')
+      setTimeout(() => hero.parentElement.classList.remove('enter'), 1200)
+    }
+  }
+  requestAnimationFrame(step)
+}
+
+// Decorative brush strokes follow the pointer and fade to the background.
+const canvas = $('#trail')
+const ctx = canvas.getContext('2d')
+let strokes = []
+let trailFrame = 0
+function drawTrail(now) {
+  trailFrame = 0
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight
+  if (!ctx) return
+  ctx.clearRect(0, 0, w, h)
+  ctx.save()
+  ctx.scale(w / 1500, h / 920)
+  ctx.strokeStyle = '#26024a'
+  ctx.lineCap = 'round'
+  ctx.lineJoin = 'round'
+  ctx.lineWidth = 90
+  ctx.beginPath()
+  ctx.moveTo(-100, 330)
+  ctx.bezierCurveTo(260, 350, 590, 460, 836, 717)
+  ctx.quadraticCurveTo(761, 507, 455, 209)
+  ctx.quadraticCurveTo(1001, 309, 1434, 586)
+  ctx.quadraticCurveTo(1192, 184, 941, -72)
+  ctx.stroke()
+  ctx.restore()
+  strokes = strokes.filter((p) => now - p.time < 560)
+  for (let i = 1; i < strokes.length; i++) {
+    const p = strokes[i - 1],
+      q = strokes[i]
+    if (q.time - p.time > 100) continue
+    const life = clamp(1 - (now - p.time) / 560)
+    ctx.lineWidth = life * Math.min(78, w * 0.06)
+    ctx.strokeStyle = '#3b0b73'
+    ctx.beginPath()
+    ctx.moveTo(p.x, p.y)
+    ctx.lineTo(q.x, q.y)
+    ctx.stroke()
+  }
+  if (strokes.length) trailFrame = requestAnimationFrame(drawTrail)
+}
+function resizeTrail() {
+  const ratio = Math.min(devicePixelRatio, 1.5)
+  canvas.width = Math.round(canvas.clientWidth * ratio)
+  canvas.height = Math.round(canvas.clientHeight * ratio)
+  if (!ctx) return
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
+  ctx.lineCap = 'round'
+  if (!trailFrame) drawTrail(performance.now())
+}
+hero.addEventListener('pointermove', (event) => {
+  if (motion.matches || event.pointerType !== 'mouse') return
+  const { left, top } = hero.getBoundingClientRect()
+  strokes.push({ x: event.clientX - left, y: event.clientY - top, time: performance.now() })
+  if (!trailFrame) trailFrame = requestAnimationFrame(drawTrail)
+})
+
+const menu = $('.mobile-menu')
+function toggleMenu(open) {
+  header.classList.toggle('open', open)
+  menu.setAttribute('aria-expanded', String(open))
+  menu.firstChild.textContent = open ? 'Close ' : 'Menu '
+}
+menu.addEventListener('click', () => toggleMenu(!header.classList.contains('open')))
+document.addEventListener('click', (event) => {
+  if (!menu.contains(event.target)) toggleMenu(false)
+})
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return
+  if (header.classList.contains('open')) {
+    toggleMenu(false)
+    menu.focus()
+  } else if (!film.hidden && !document.fullscreenElement) finishFilm(true)
+})
+
+// Position one continuous teaser between the tilted title slot and the player.
+let layout
+let queued = false
+function measure() {
+  const start = anchor.getBoundingClientRect()
+  const end = reel.getBoundingClientRect()
+  layout = {
+    dx: start.left - end.left,
+    dy: start.top - end.top,
+    w: start.width,
+    h: start.height,
+    width: end.width,
+    height: end.height,
+    distance: end.top + scrollY - Math.max(0, (innerHeight - end.height) / 2),
+    dark: $('#contact').getBoundingClientRect().top + scrollY,
+  }
+  updateReel()
+}
+function updateReel() {
+  queued = false
+  const { dx, dy, w, h, width, height, distance, dark } = layout
+  const amount = clamp(scrollY / Math.max(1, distance))
+  const t = film.hidden ? amount * amount * (3 - 2 * amount) : 1
+  const shrink = 1 - t
+  const corner = Math.min(40, w * 0.09) * shrink
+  Object.assign(screenBox.style, {
+    transform: `translate3d(${dx * shrink}px,${dy * shrink}px,0) rotate(${14 * shrink}deg)`,
+    width: `${width * t + w * shrink}px`,
+    height: `${height * t + h * shrink}px`,
+    borderRadius: `${corner}px 0 ${corner}px ${corner}px`,
+  })
+  screenBox.classList.toggle('expanding', t > 0.042)
+  screenBox.classList.toggle('expanded', t > 0.89)
+  header.classList.toggle('contrast', scrollY > distance * 0.65 && scrollY < dark - 54)
+  if (!film.hidden && !document.fullscreenElement && !film.seeking && performance.now() - filmStarted > 1000) {
+    const box = reel.getBoundingClientRect()
+    if (box.bottom < 60 || box.top > innerHeight - 60) finishFilm(false)
+  }
+}
+window.addEventListener(
+  'scroll',
+  () => {
+    if (!queued) {
+      queued = true
+      requestAnimationFrame(updateReel)
+    }
+  },
+  { passive: true },
+)
+new ResizeObserver(() => {
+  resizeTrail()
+  measure()
+}).observe(hero)
+new ResizeObserver(measure).observe(reel)
+new ResizeObserver(measure).observe($('.services'))
+new ResizeObserver(measure).observe($('.work'))
+window.addEventListener('resize', measure)
+
+let filmStarted = 0
+let nearReel = true
+function togglePreview() {
+  if (motion.matches || !nearReel || document.hidden || !film.hidden) {
+    preview.pause()
+    return
+  }
+  preview.muted = true
+  if (!preview.getAttribute('src')) preview.src = 'assets/gameplay-preview.mp4'
+  preview.play().catch(() => {})
+}
+new IntersectionObserver((entries) => {
+  nearReel = entries[0].isIntersecting
+  togglePreview()
+}).observe($('.opening'))
+motion.addEventListener('change', togglePreview)
+document.addEventListener('visibilitychange', togglePreview)
+watch.addEventListener('click', () => {
+  filmStarted = performance.now()
+  preview.pause()
+  watch.hidden = true
+  film.hidden = false
+  closeFilm.hidden = false
+  measure()
+  reel.scrollIntoView({ block: 'center', behavior: 'instant' })
+  film.focus({ preventScroll: true })
+  film.currentTime = 0
+  film.play().catch(() => {
+    /* Native controls remain available. */
+  })
+})
+function finishFilm(restoreFocus) {
+  film.pause()
+  film.hidden = true
+  watch.hidden = false
+  closeFilm.hidden = true
+  measure()
+  togglePreview()
+  if (restoreFocus) {
+    reel.scrollIntoView({ block: 'center', behavior: 'instant' })
+    watch.focus({ preventScroll: true })
+  }
+}
+closeFilm.addEventListener('click', () => finishFilm(true))
+film.addEventListener('ended', () => finishFilm(true))
+$('.scroll').addEventListener('click', (event) => {
+  event.preventDefault()
+  reel.scrollIntoView({ block: 'center', behavior: motion.matches ? 'instant' : 'smooth' })
+})
+for (const info of $$('details')) {
+  info.addEventListener('toggle', () => {
+    const label = info.querySelector('.roll span')
+    label.textContent = label.dataset.copy = info.open ? 'Show less' : 'Find out more'
+  })
+}
+
+const cards = $$('.concept')
+const dialog = $('dialog')
+let activeCard
+for (const button of $$('.filters button')) {
+  button.addEventListener('click', () => {
+    const year = button.dataset.filter
+    for (const option of $$('.filters button')) option.setAttribute('aria-pressed', String(option === button))
+    for (const card of cards) card.hidden = year !== 'all' && card.dataset.year !== year
+    $('.concepts').classList.toggle('single', year !== 'all')
+    $('#results').textContent = year === 'all' ? 'Showing all three locations' : `Showing the location from ${year}`
+  })
+}
+function showCard(card) {
+  activeCard = card
+  const image = card.querySelector('img')
+  $('dialog img').src = image.src
+  $('dialog img').alt = image.alt
+  $('dialog h2').textContent = card.querySelector('.tag').textContent
+  $('dialog small').textContent = 'Sebelum Hujan Usai / ' + card.dataset.year
+  $('dialog p').textContent = card.querySelector('span[hidden]').textContent
+  $('.next').hidden = $('.concepts').classList.contains('single')
+  if (!dialog.open) dialog.showModal()
+  dialog.scrollTop = 0
+}
+cards.forEach((card) => card.addEventListener('click', () => showCard(card)))
+$('.dismiss').addEventListener('click', () => dialog.close())
+dialog.addEventListener('click', (event) => {
+  if (event.target === dialog) {
+    const { left, top, right, bottom } = dialog.getBoundingClientRect()
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom)
+      dialog.close()
+  }
+})
+function step(direction) {
+  showCard(cards[(cards.indexOf(activeCard) + direction + cards.length) % cards.length])
+}
+$('.next').addEventListener('click', () => step(1))
+dialog.addEventListener('keydown', (event) => {
+  if ($('.next').hidden) return
+  if (event.key === 'ArrowRight') step(1)
+  else if (event.key === 'ArrowLeft') step(-1)
+})
+
+// Set the recipient once the studio's official inbox is confirmed.
+const studioEmail = ''
+const form = $('#compose')
+const feedback = $('.feedback')
+if (studioEmail) feedback.textContent = studioEmail
+function draft() {
+  const { name, email, company, message } = Object.fromEntries(new FormData(form))
+  return message.trim() + '\n\n' + name.trim() + (company.trim() ? ' / ' + company.trim() : '') + '\n' + email
+}
+form.addEventListener('submit', (event) => {
+  event.preventDefault()
+  const subject = encodeURIComponent('Daemostech Studio — ' + form.elements.name.value)
+  location.href = 'mailto:' + studioEmail + '?subject=' + subject + '&body=' + encodeURIComponent(draft())
+  feedback.textContent = studioEmail
+    ? 'If your email app did not open, copy the message and email ' + studioEmail + '.'
+    : 'Draft ready. Add the studio’s email address in your mail app. You can also copy the message.'
+})
+$('.copy').addEventListener('click', async () => {
+  if (!form.reportValidity()) return
+  try {
+    await navigator.clipboard.writeText(draft())
+    feedback.textContent = 'Copied your message and contact details.'
+  } catch {
+    const text = document.createElement('textarea')
+    text.readOnly = true
+    text.value = draft()
+    feedback.replaceChildren('Select and copy your draft below.', text)
+    text.select()
+  }
+})
+measure()
+enter()
