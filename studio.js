@@ -175,38 +175,70 @@ new IntersectionObserver(([entry]) => {
 }).observe($('footer'))
 
 let filmStarted = 0
-let nearReel = false
+const dialog = $('#gallery')
+const sparkDialog = $('#spark-player')
+const sparkFilm = $('#spark-player video')
+const sparkPreview = $('.spark-teaser')
 const connection = navigator.connection
+const visiblePreviews = new Set()
 function togglePreview() {
-  if (motion.matches || connection?.saveData || !nearReel || document.hidden || !film.hidden) {
-    preview.pause()
-    return
+  const paused = motion.matches || connection?.saveData || document.hidden || !film.hidden || sparkDialog.open || dialog.open
+  for (const clip of [preview, sparkPreview]) {
+    if (paused || !visiblePreviews.has(clip)) {
+      clip.pause()
+      continue
+    }
+    clip.muted = true
+    if (!clip.hasAttribute('src')) clip.src = clip.dataset.src
+    clip.play().catch(() => {})
   }
-  preview.muted = true
-  if (!preview.getAttribute('src')) preview.src = 'assets/gameplay-preview.mp4'
-  preview.play().catch(() => {})
 }
-new IntersectionObserver((entries) => {
-  nearReel = entries[0].isIntersecting
+const previewObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) visiblePreviews.add(entry.target)
+    else visiblePreviews.delete(entry.target)
+  }
   togglePreview()
-}).observe($('.opening'))
+})
+previewObserver.observe(preview)
+previewObserver.observe(sparkPreview)
+
+function playFromStart(video) {
+  if (!video.hasAttribute('src')) video.src = video.dataset.src
+  video.currentTime = 0
+  video.play().catch(() => {
+    /* Native controls remain available. */
+  })
+}
+
+$('.spark-card').addEventListener('click', () => {
+  if (!film.hidden) finishFilm(false)
+  sparkDialog.showModal()
+  togglePreview()
+  playFromStart(sparkFilm)
+})
+$('.close-spark').addEventListener('click', () => sparkDialog.close())
+sparkDialog.addEventListener('click', (event) => {
+  if (event.target === sparkDialog) sparkDialog.close()
+})
+sparkFilm.addEventListener('ended', () => sparkDialog.close())
+sparkDialog.addEventListener('close', () => {
+  sparkFilm.pause()
+  togglePreview()
+})
 connection?.addEventListener?.('change', togglePreview)
 motion.addEventListener('change', togglePreview)
 document.addEventListener('visibilitychange', togglePreview)
 watch.addEventListener('click', () => {
   filmStarted = performance.now()
-  preview.pause()
   watch.hidden = true
-  if (!film.hasAttribute('src')) film.src = film.dataset.src
   film.hidden = false
+  togglePreview()
   closeFilm.hidden = false
   measure()
   reel.scrollIntoView({ block: 'center', behavior: 'instant' })
   film.focus({ preventScroll: true })
-  film.currentTime = 0
-  film.play().catch(() => {
-    /* Native controls remain available. */
-  })
+  playFromStart(film)
 })
 function finishFilm(restoreFocus) {
   film.pause()
@@ -234,7 +266,6 @@ for (const info of $$('details')) {
 }
 
 const cards = $$('.concept')
-const dialog = $('dialog')
 let activeCard
 for (const button of $$('.filters button')) {
   button.addEventListener('click', () => {
@@ -248,16 +279,20 @@ for (const button of $$('.filters button')) {
 function showCard(card) {
   activeCard = card
   const image = card.querySelector('img')
-  $('dialog img').src = image.src
-  $('dialog img').alt = image.alt
-  $('dialog h2').textContent = card.querySelector('.tag').textContent
-  $('dialog small').textContent = 'Sebelum Hujan Usai / ' + card.dataset.year
-  $('dialog p').textContent = card.querySelector('span[hidden]').textContent
+  dialog.querySelector('img').src = image.src
+  dialog.querySelector('img').alt = image.alt
+  dialog.querySelector('h2').textContent = card.querySelector('.tag').textContent
+  dialog.querySelector('small').textContent = 'Sebelum Hujan Usai / ' + card.dataset.year
+  dialog.querySelector('p').textContent = card.querySelector('span[hidden]').textContent
   $('.next').hidden = $('.concepts').classList.contains('single')
-  if (!dialog.open) dialog.showModal()
+  if (!dialog.open) {
+    dialog.showModal()
+    togglePreview()
+  }
   dialog.scrollTop = 0
 }
 cards.forEach((card) => card.addEventListener('click', () => showCard(card)))
+dialog.addEventListener('close', togglePreview)
 $('.dismiss').addEventListener('click', () => dialog.close())
 dialog.addEventListener('click', (event) => {
   if (event.target === dialog) {

@@ -49,6 +49,10 @@
             <span data-pixel="fine">Studio</span>
           </h1>
           <p class="intro">We’re an independent game studio building worlds to explore, characters to meet, and games to play together.</p>
+          <button class="spark-card" type="button" aria-haspopup="dialog" aria-controls="spark-player" aria-label="Play Spark Studio showreel">
+            <video class="spark-teaser" data-src="assets/spark-preview.mp4" muted loop playsinline poster="assets/spark.webp" aria-hidden="true"></video>
+            <span class="play-label"><i></i><span class="roll">Spark Studio</span></span>
+          </button>
         </div>
         <a class="scroll" href="#showreel">
           <svg aria-hidden="true"><use href="#chevron"/></svg>
@@ -58,9 +62,9 @@
       </div>
       <section id="showreel" aria-label="Sebelum Hujan Usai gameplay reel">
         <div class="screen">
-          <video class="teaser" muted loop playsinline poster="assets/gameplay.webp" aria-hidden="true"></video>
-          <button type="button" class="watch" aria-label="Play showreel">
-            <span class="play-label"><i></i><span class="roll">Play showreel</span></span>
+          <video class="teaser" data-src="assets/gameplay-preview.mp4" muted loop playsinline poster="assets/gameplay.webp" aria-hidden="true"></video>
+          <button type="button" class="watch" aria-label="Play Sebelum Hujan Usai gameplay">
+            <span class="play-label"><i></i><span class="roll">Gameplay</span></span>
             <span class="plus left" aria-hidden="true">+<br>+<br>+</span>
             <span class="plus right" aria-hidden="true">+<br>+<br>+</span>
           </button>
@@ -157,10 +161,14 @@
     <div class="ticker" aria-hidden="true"><span data-pixel="fine">Daemostech Studio</span><span data-pixel="fine">Daemostech Studio</span></div>
     <div><span>© Daemostech Studio</span><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
   </footer>
-  <dialog aria-labelledby="concept-title">
+  <dialog id="gallery" aria-labelledby="concept-title">
     <button type="button" class="dismiss" aria-label="Close location">×</button>
     <img alt="" decoding="async">
     <div><small></small><h2 id="concept-title">Location</h2><p></p><button type="button" class="next">Next location</button></div>
+  </dialog>
+  <dialog id="spark-player" aria-label="Spark Studio showreel">
+    <video controls playsinline preload="none" data-src="assets/spark.mp4" poster="assets/spark.webp" aria-label="Spark Studio showreel"></video>
+    <button type="button" class="close-spark" aria-label="Close Spark Studio showreel" autofocus>×</button>
   </dialog>
 </body>
 </html>

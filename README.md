@@ -15,6 +15,7 @@ studio.js       interaksi halaman
 lettering.js    animasi lettering
 assets/         gambar, video, font, lisensi
   gameplay.mp4  gameplay-preview.mp4  gameplay.webp
+  spark.mp4     spark-preview.mp4     spark.webp
   stasiun-arunika.webp  pematang-sawah.webp  perlintasan-rel.webp
   space-grotesk.woff2  space-grotesk-license.txt  icon.svg
 ```
@@ -47,3 +48,7 @@ Dashboard Cloudflare → Workers & Pages → `daemostech-studio` → **Create de
 
 ## Gameplay "Sebelum Hujan Usai"
 Video pembuka tanpa suara (7 detik); showreel 12 detik memakai musik studio. Semua video & gambar poster ada di `assets/`.
+
+## Spark Studio
+
+Preview kiri bawah membuka showreel Spark Studio berdurasi 33,6 detik. Video lengkap dimuat saat dipilih. Lihat [catatan aset](ART.md) untuk detail kedua video.

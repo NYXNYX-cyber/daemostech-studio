@@ -258,7 +258,7 @@ nav a:focus-visible {
   position: relative;
   display: grid;
   align-items: center;
-  min-height: calc(40vw + 160px);
+  min-height: calc(43.5vw + 160px);
   padding-top: max(5vh, 70px);
 }
 .brush,
@@ -289,21 +289,22 @@ nav a:focus-visible {
 }
 .composition h1 span[data-pixel='fine'] {
   margin: 1.8cqw 3cqw 0 auto;
-  width: 55.7cqw;
+  width: 38.6cqw;
   height: 14.4cqw;
 }
 .composition .anchor {
   position: absolute;
   width: 29.2cqw;
-  height: 18.15cqw;
+  aspect-ratio: 16 / 9;
   right: 2.45cqw;
-  top: -6.15cqw;
+  top: -5.9cqw;
 }
 .composition .intro {
   position: absolute;
-  width: 31.5cqw;
-  bottom: 1.4cqw;
-  left: var(--edge);
+  width: 21.8cqw;
+  font-size: 1.65cqw;
+  bottom: 0.3cqw;
+  left: 34.4cqw;
   z-index: 2;
 }
 .intro {
@@ -326,6 +327,7 @@ nav a:focus-visible {
 .enter .scroll {
   animation: fade-in 0.65s 0.2s var(--ease) both;
 }
+.enter .spark-card,
 .enter .screen {
   animation: pop-in 0.8s var(--ease) both;
 }
@@ -395,9 +397,39 @@ footer a svg {
   transform-origin: center;
   z-index: 1;
 }
+.spark-card {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  top: 17.2cqw;
+  left: 3cqw;
+  width: 28cqw;
+  aspect-ratio: 16 / 9;
+  rotate: -8deg;
+  overflow: hidden;
+  border-radius: 0 min(2.5cqw, 40px) min(2.5cqw, 40px);
+  background: var(--ink);
+  z-index: 1;
+}
+.spark-card .play-label {
+  position: relative;
+}
+#spark-player {
+  width: min(94vw, 156svh, 1920px);
+  background: #080110;
+}
+#spark-player::backdrop {
+  background: rgb(12 1 24 / 92%);
+}
+#spark-player video {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16 / 9;
+}
 .screen.expanding {
   z-index: 4;
 }
+.spark-card video,
 .screen video,
 .watch {
   position: absolute;
@@ -455,15 +487,18 @@ footer a svg {
   right: 16px;
 }
 .screen.expanded :is(.plus, .play-label),
+.spark-card:is(:hover, :focus-visible) .play-label,
 .watch:focus-visible .play-label,
 .watch:hover .play-label {
   opacity: 1;
   transform: none;
 }
+.spark-card:hover .play-label,
 .watch:hover .play-label {
   background: var(--lime);
 }
 .end-film,
+.close-spark,
 .dismiss {
   position: absolute;
   top: 22px;
@@ -478,6 +513,7 @@ footer a svg {
   border-radius: 8px;
   padding-bottom: 4px;
 }
+.close-spark:hover,
 .end-film:hover,
 .dismiss:hover {
   background: var(--lime);
@@ -1048,8 +1084,14 @@ footer div:last-child span {
     top: 0;
     right: 6cqw;
     width: min(78cqw, 480px);
-    height: auto;
-    aspect-ratio: 16 / 9;
+  }
+  .spark-card {
+    position: relative;
+    inset: auto;
+    z-index: 5;
+    margin: min(10cqw, 56px) auto 0 6cqw;
+    width: min(78cqw, 480px);
+    border-radius: 0 6cqw 6cqw;
   }
   .composition .intro {
     position: static;
@@ -1064,20 +1106,18 @@ footer div:last-child span {
   .scroll svg {
     width: 16px;
   }
-  .screen:not(.expanded) .play-label {
-    font-size: 0.74rem;
-    padding: 10px;
-  }
   .plus {
     display: none;
   }
   #showreel {
     height: min(56.25vw, 85svh);
   }
+  .close-spark,
   .end-film {
     top: 6px;
     right: 6px;
   }
+  .spark-card .play-label,
   .screen:not(.expanded) .play-label {
     opacity: 1;
     transform: none;
@@ -1088,6 +1128,7 @@ footer div:last-child span {
     border-radius: 50%;
     padding: 9px 10px 9px 12px;
   }
+  .spark-card .play-label .roll,
   .screen:not(.expanded) .play-label .roll {
     display: none;
   }
@@ -1213,7 +1254,7 @@ footer div:last-child span {
   /* Reserve space for the tilted preview above the title and the scroll link below. */
   .hero {
     height: 100svh;
-    grid-template-rows: minmax(calc(min(9.5vw, 183px) + 24px), 1fr) auto minmax(64px, 1fr);
+    grid-template-rows: minmax(calc(min(9.5vw, 183px) + 24px), 1fr) auto minmax(calc(min(3.8vw, 73px) + 56px), 1fr);
   }
   .composition {
     grid-row: 2;
@@ -1221,14 +1262,18 @@ footer div:last-child span {
 }
 @media (max-width: 1023px) and (min-width: 721px) and (orientation: landscape) {
   .hero {
-    min-height: max(100svh, 62vw);
+    min-height: max(100svh, calc(44vw + 130px));
     padding-top: 46px;
   }
   header {
     padding: 12px 22px 0;
   }
   .composition .intro {
-    font-size: 1.95vw;
+    font-size: max(14px, 1.65cqw);
+  }
+  .play-label {
+    font-size: 0.8rem;
+    padding: 12px;
   }
   .about li,
   .concept span.tag,
