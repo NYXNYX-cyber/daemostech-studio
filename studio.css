@@ -1254,6 +1254,10 @@ footer div:last-child span {
   /* Reserve space for the tilted preview above the title and the scroll link below. */
   .hero {
     height: 100svh;
+    /* Base rule's min-height (43.5vw + 160px) can exceed 100svh on ~2:1 screens
+       (1600x800, 1728x864) and push the next section into view; the desktop hero
+       is sized by the grid rows instead. */
+    min-height: 0;
     grid-template-rows: minmax(calc(min(9.5vw, 183px) + 24px), 1fr) auto minmax(calc(min(3.8vw, 73px) + 56px), 1fr);
   }
   .composition {
