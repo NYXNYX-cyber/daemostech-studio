@@ -179,11 +179,13 @@ const dialog = $('#gallery')
 const sparkDialog = $('#spark-player')
 const sparkFilm = $('#spark-player video')
 const sparkPreview = $('.spark-teaser')
+const gameplayPreview = $('.concept[data-video] video')
+const dialogVideo = dialog.querySelector('.concept-video')
 const connection = navigator.connection
 const visiblePreviews = new Set()
 function togglePreview() {
   const paused = motion.matches || connection?.saveData || document.hidden || !film.hidden || sparkDialog.open || dialog.open
-  for (const clip of [preview, sparkPreview]) {
+  for (const clip of [preview, sparkPreview, gameplayPreview].filter(Boolean)) {
     if (paused || !visiblePreviews.has(clip)) {
       clip.pause()
       continue
@@ -202,6 +204,7 @@ const previewObserver = new IntersectionObserver((entries) => {
 })
 previewObserver.observe(preview)
 previewObserver.observe(sparkPreview)
+if (gameplayPreview) previewObserver.observe(gameplayPreview)
 
 function playFromStart(video) {
   if (!video.hasAttribute('src')) video.src = video.dataset.src
@@ -273,14 +276,24 @@ for (const button of $$('.filters button')) {
     for (const option of $$('.filters button')) option.setAttribute('aria-pressed', String(option === button))
     for (const card of cards) card.hidden = year !== 'all' && card.dataset.year !== year
     $('.concepts').classList.toggle('single', year !== 'all')
-    $('#results').textContent = year === 'all' ? 'Showing all three locations' : `Showing the location from ${year}`
+    $('#results').textContent = year === 'all' ? `Showing all ${cards.length} entries` : `Showing the entry from ${year}`
   })
 }
 function showCard(card) {
   activeCard = card
   const image = card.querySelector('img')
-  dialog.querySelector('img').src = image.src
-  dialog.querySelector('img').alt = image.alt
+  const isVideo = Boolean(card.dataset.video)
+  dialog.querySelector('img').hidden = isVideo
+  dialogVideo.hidden = !isVideo
+  if (isVideo) {
+    if (dialogVideo.getAttribute('src') !== card.dataset.video) dialogVideo.src = card.dataset.video
+    dialogVideo.currentTime = 0
+    dialogVideo.play().catch(() => {})
+  } else {
+    dialogVideo.pause()
+    dialog.querySelector('img').src = image.src
+    dialog.querySelector('img').alt = image.alt
+  }
   dialog.querySelector('h2').textContent = card.querySelector('.tag').textContent
   dialog.querySelector('small').textContent = 'Sebelum Hujan Usai / ' + card.dataset.year
   dialog.querySelector('p').textContent = card.querySelector('span[hidden]').textContent
@@ -292,7 +305,10 @@ function showCard(card) {
   dialog.scrollTop = 0
 }
 cards.forEach((card) => card.addEventListener('click', () => showCard(card)))
-dialog.addEventListener('close', togglePreview)
+dialog.addEventListener('close', () => {
+  dialogVideo.pause()
+  togglePreview()
+})
 $('.dismiss').addEventListener('click', () => dialog.close())
 dialog.addEventListener('click', (event) => {
   if (event.target === dialog) {

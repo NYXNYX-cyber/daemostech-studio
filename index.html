@@ -8,7 +8,7 @@
   <meta name="description" content="Meet Daemostech Studio. Visit the locations of Sebelum Hujan Usai and explore our approach to game design, art, development and sound.">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/gameplay.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/trailer.webp" fetchpriority="high">
   <link rel="stylesheet" href="studio.css">
   <script defer src="lettering.js"></script>
   <script defer src="studio.js"></script>
@@ -62,13 +62,13 @@
       </div>
       <section id="showreel" aria-label="Sebelum Hujan Usai trailer">
         <div class="screen">
-          <video class="teaser" data-src="assets/gameplay-preview.mp4" muted loop playsinline poster="assets/gameplay.webp" aria-hidden="true"></video>
+          <video class="teaser" data-src="assets/trailer-preview.mp4" muted loop playsinline poster="assets/trailer.webp" aria-hidden="true"></video>
           <button type="button" class="watch" aria-label="Play Sebelum Hujan Usai trailer">
             <span class="play-label"><i></i><span class="roll">Trailer</span></span>
             <span class="plus left" aria-hidden="true">+<br>+<br>+</span>
             <span class="plus right" aria-hidden="true">+<br>+<br>+</span>
           </button>
-          <video data-src="assets/gameplay.mp4" class="film" playsinline controls preload="none" poster="assets/gameplay.webp" aria-label="Sebelum Hujan Usai trailer" hidden></video>
+          <video data-src="assets/trailer.mp4" class="film" playsinline controls preload="none" poster="assets/trailer.webp" aria-label="Sebelum Hujan Usai trailer" hidden></video>
           <button type="button" hidden class="end-film" aria-label="Close showreel">×</button>
         </div>
       </section>
@@ -139,6 +139,12 @@
           <span class="year">2028</span>
           <span hidden>Morning light reaches the rice terraces. A narrow path runs from a thatched shelter across the water, with palms and a mountain on the horizon.</span>
         </button>
+        <button type="button" class="concept" data-year="2026" data-video="assets/gameplay.mp4" aria-haspopup="dialog">
+          <video data-src="assets/gameplay-preview.mp4" muted loop playsinline poster="assets/gameplay.webp" aria-hidden="true" tabindex="-1"></video>
+          <span class="tag">Gameplay</span>
+          <span class="year">2026</span>
+          <span hidden>Twelve seconds of Sebelum Hujan Usai gameplay: Stasiun Arunika at two different hours, Jalan Cendana, Kedai Kopi Teduh, Perlintasan Rel, and Bukit Lembayung.</span>
+        </button>
       </div>
       <span class="sr-only" role="status" id="results"></span>
     </section>
@@ -164,6 +170,7 @@
   <dialog id="gallery" aria-labelledby="concept-title">
     <button type="button" class="dismiss" aria-label="Close location">×</button>
     <img alt="" decoding="async">
+    <video class="concept-video" controls playsinline preload="none" hidden></video>
     <div><small></small><h2 id="concept-title">Location</h2><p></p><button type="button" class="next">Next location</button></div>
   </dialog>
   <dialog id="spark-player" aria-label="Spark Studio showreel">
