@@ -14,7 +14,7 @@ studio.css      stylesheet
 studio.js       interaksi halaman
 lettering.js    animasi lettering
 assets/         gambar, video, font, lisensi
-  gameplay.mp4  gameplay-preview.mp4  gameplay.webp
+  gameplay.mp4  gameplay-preview.mp4  gameplay.webp  (trailer sinematik Sebelum Hujan Usai)
   spark.mp4     spark-preview.mp4     spark.webp
   stasiun-arunika.webp  pematang-sawah.webp  perlintasan-rel.webp
   space-grotesk.woff2  space-grotesk-license.txt  icon.svg
