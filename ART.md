@@ -8,7 +8,7 @@ Gambar di galeri dikonversi ke WebP lossless dari `Assets/02_Environments` milik
 | [Perlintasan Rel](assets/perlintasan-rel.webp) | `Env_15B_PerlintasanRel_SawahIrigasi/Varian_2027/_COMP_Env15B_RelSawahIrigasi_2027_Full.png` |
 | [Pematang Sawah](assets/pematang-sawah.webp) | `Env_15A_PematangSawah_Saung/Varian_2028/_COMP_Env15A_PematangSawah_2028_Full.png` |
 
-[Cuplikan loop](assets/gameplay-preview.mp4) dan [trailer](assets/gameplay.mp4) adalah trailer sinematik *Sebelum Hujan Usai* (64 detik, 1080p, dengan audio; poster dari adegan 48 detik). Cuplikan loop diambil dari adegan 45.5–52.5 detik tanpa audio.
+[Cuplikan loop](assets/gameplay-preview.mp4) dan [trailer](assets/gameplay.mp4) adalah trailer sinematik *Sebelum Hujan Usai* (final cinema master, 70 detik, 1080p, letterbox, dengan audio; poster dari adegan 50 detik). Cuplikan loop diambil dari adegan 50–57 detik tanpa audio.
 
 ## Spark Studio
 
